@@ -24,13 +24,13 @@ class Day (models.Model):
     created_by = models.ForeignKey(get_user_model(),on_delete=models.CASCADE,related_name='days_created')
     def __str__(self):
      return f'{self.date}'
-@property
-def progress_percentage(self):
-        total = self.tasks.count()
-        if not total:
-            return 0.0
-        completed = self.tasks.filter(is_completed=True).count()
-        return round((completed / total) * 100, 1)
+    @property
+    def progress_percentage(self):
+            total = self.tasks.count()
+            if not total:
+                return 0.0
+            completed = self.tasks.filter(is_completed=True).count()
+            return round((completed / total) * 100, 1)
 
 class Task (models.Model):
     class Meta:
