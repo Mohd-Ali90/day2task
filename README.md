@@ -88,7 +88,7 @@ http://localhost:3000
 
 ## Entity Relationships
 
-![ERD diagram](image.png)
+![ERD Diagram](image-1.png)
 
 ## User Stories
 1. As a user, I should be able to create a day entry. 
