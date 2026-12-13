@@ -52,8 +52,8 @@ class Task (models.Model):
     highlighted=models.BooleanField(default=False)
     created_by = models.ForeignKey(get_user_model(),on_delete=models.CASCADE,related_name='tasks_created')
     day=models.ForeignKey(Day,on_delete=models.CASCADE,related_name='tasks')
-def __str__(self):
- return f'{self.title}'
+    def __str__(self):
+        return f'{self.title}'
 
 class Note(models.Model):
     body=models.CharField(max_length=200, null=False)
