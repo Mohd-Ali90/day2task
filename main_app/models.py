@@ -22,6 +22,8 @@ class Day (models.Model):
     choices=Name_day.choices,
  )
     created_by = models.ForeignKey(get_user_model(),on_delete=models.CASCADE,related_name='days_created')
+    def __str__(self):
+     return f'{self.date}'
 @property
 def progress_percentage(self):
         total = self.tasks.count()
@@ -50,5 +52,12 @@ class Task (models.Model):
     highlighted=models.BooleanField(default=False)
     created_by = models.ForeignKey(get_user_model(),on_delete=models.CASCADE,related_name='tasks_created')
     day=models.ForeignKey(Day,on_delete=models.CASCADE,related_name='tasks')
+def __str__(self):
+ return f'{self.title}'
+
+class Note(models.Model):
+    body=models.CharField(max_length=200, null=False)
+    created_by = models.ForeignKey(get_user_model(),on_delete=models.CASCADE,related_name='notes_created')
+    task=models.ForeignKey(Task,on_delete=models.CASCADE,related_name='notes')
 
 
