@@ -10,4 +10,5 @@ urlpatterns = [
    path('days/<int:id>',views.DayDetailView.as_view()),
    path('days/<int:id>/delete/',views.DayDeleteView.as_view()),
    path('days/<int:id>/edit/',views.DayUpdateView.as_view()),
+   path('tasks/create',views.TaskCreateView.as_view())
 ]

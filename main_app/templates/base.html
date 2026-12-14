@@ -12,6 +12,7 @@
         {% if user.is_authenticated %}
         <a href="/days">List Day Entries</a>
         <a href="/days/create">Create A Day Entry</a>
+        <a href="/tasks/create">Create A Task</a>
          <span>{{user.username}}</span>
         <form action="/auth/logout/" method="post">
             {% csrf_token %}
