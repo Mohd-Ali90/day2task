@@ -30,3 +30,14 @@ class DayCreateView(LoginRequiredMixin,CreateView):
         kwargs = super().get_form_kwargs()
         kwargs["user"] = self.request.user
         return kwargs
+
+class DayDetailView(LoginRequiredMixin,DetailView):
+    model=Day
+    template_name='day_details.html'
+    context_object_name = 'day'
+    pk_url_kwarg = 'id'
+
+class DayDeleteView(LoginRequiredMixin,DeleteView):
+    model= Day
+    success_url='/days'
+    pk_url_kwarg='id'
