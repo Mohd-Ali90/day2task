@@ -26,19 +26,26 @@
 <h2>Satruday</h2>
 {% endif %}
 
-<a href="/days/{{day.id}}/edit/">Edit Day Entry</a>
-
+<a href="/days/{{day.id}}/edit/">Edit this Day's Name/Date</a>
+<br>
+<br>
  <form action='/days/{{day.id}}/delete/' method='post'>
     {% csrf_token %}
-    <button>Delete Day Entry</button>
+    <button>Delete this day</button>
  </form>
+<br>
+ <form action='/tasks/create' method='get'>
+    {% csrf_token %}
+    <button>Create a Task</button>
 
-{% comment %} {% for one_seller in car.cars_sold.all %}
-  <h2>{{ one_seller.seller_name }}</h2>
-  <a href="/sellers/{{ one_seller.id }}/">See Seller Details</a>
+ {% for one_task in day.tasks.all %}
+ <ul>
+  <li>{{one_task.time}}{{ one_task.title }}</li>
+  <a href="/tasks/{{ one_task.id }}/">See Task Details</a>
+  </ul>
 {% empty %}
-  <p>No sellers listed for this car.</p>
-{% endfor %} {% endcomment %}
+  <p>No Tasks have been created for this day.</p>
+{% endfor %} 
 
 
 {% endblock content %}

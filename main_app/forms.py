@@ -38,7 +38,6 @@ class TaskForm(forms.ModelForm):
      if user:
             self.fields["created_by"].initial = user
             self.instance.created_by = user
-            # Filter the 'day' dropdown to only include days created by this user
             self.fields["day"].queryset = Day.objects.filter(created_by=user)
     
 
