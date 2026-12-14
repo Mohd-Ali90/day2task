@@ -1,0 +1,20 @@
+{% for day in days %}
+    <div class="day-card">
+        <h2>{{ day.get_day_name_display }} - {{ day.date }}</h2>
+        <p>Progress: {{ day.progress_percentage }}%</p>
+
+        <ul>
+            {% for task in day.tasks.all %}
+                <li class="{% if task.highlighted %}highlight{% endif %}">
+                    <strong>{{ task.time|time:"H:i" }}</strong> - {{ task.title }} 
+                    ({{ task.get_priority_display }})
+                    {% if task.isDone %} ✅ {% endif %}
+                </li>
+            {% empty %}
+                <li>No tasks scheduled for this day.</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% empty %}
+    <p>No days created yet.</p>
+{% endfor %}
