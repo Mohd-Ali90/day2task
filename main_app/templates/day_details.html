@@ -26,6 +26,8 @@
 <h2>Satruday</h2>
 {% endif %}
 
+
+
 <a href="/days/{{day.id}}/edit/">Edit this Day's Name/Date</a>
 <br>
 <br>
@@ -45,7 +47,10 @@
   </ul>
 {% empty %}
   <p>No Tasks have been created for this day.</p>
+
 {% endfor %} 
 
+
+<p>Progress: {{ day.progress_percentage }}%</p>
 
 {% endblock content %}

@@ -29,7 +29,7 @@ class Day (models.Model):
             total = self.tasks.count()
             if not total:
                 return 0.0
-            completed = self.tasks.filter(is_completed=True).count()
+            completed = self.tasks.filter(isDone=True).count()
             return round((completed / total) * 100, 1)
 
 class Task (models.Model):
