@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{%block head%}
+
+{%block title%}
+<title>Day Entry Details</title>
+{% endblock title %}
+{%endblock head%}
+
+{% block content %}
+<h1>{{day.date}} Details</h1>
+
+{% if day.day_name == 1 %}
+ <h2>Sunday</h2>
+{% elif day.day_name == 2 %}
+<h2>Monday</h2>
+{% elif day.day_name == 3 %}
+<h2>Tuesday</h2>
+{% elif day.day_name == 4 %}
+<h2>Wednesday</h2>
+{% elif day.day_name == 5 %}
+<h2>Thursday</h2>
+{% elif day.day_name == 6 %}
+<h2>Friday</h2>
+{% elif day.day_name == 7 %}
+<h2>Satruday</h2>
+{% endif %}
+
+<a href="/days/{{day.id}}/edit">Edit Day Entry</a>
+
+ <form action='/days/{{day.id}}/delete/' method='post'>
+    {% csrf_token %}
+    <button>Delete Day Entry</button>
+ </form>
+
+{% comment %} {% for one_seller in car.cars_sold.all %}
+  <h2>{{ one_seller.seller_name }}</h2>
+  <a href="/sellers/{{ one_seller.id }}/">See Seller Details</a>
+{% empty %}
+  <p>No sellers listed for this car.</p>
+{% endfor %} {% endcomment %}
+
+
+{% endblock content %}
