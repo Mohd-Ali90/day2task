@@ -62,3 +62,13 @@ class TaskCreateView(LoginRequiredMixin,CreateView):
         kwargs = super().get_form_kwargs()
         kwargs["user"] = self.request.user
         return kwargs
+
+class AlldaysAllTasksListView(LoginRequiredMixin, ListView):
+    model = Day
+    template_name = 'alldays_alltasks.html'
+    context_object_name = 'days'
+
+    def get_queryset(self):
+        return Day.objects.filter(
+            created_by=self.request.user
+        ).prefetch_related('tasks')
