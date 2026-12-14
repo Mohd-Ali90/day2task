@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{%block head%}
+{%block title%}
+<title>Days List</title>
+{%endblock title%}
+{%endblock head%}
+
+{% block content %}
+    <h1>All Days</h1>
+    {% for one_day in days %}
+        <h2>Date: {{one_day.date}}</h2> 
+            {% if one_day.day_name == 1 %}
+            <h3>Sunday</h3>
+            {% elif one_day.day_name == 2 %}
+            <h3>Monday</h3>
+            {% elif one_day.day_name == 3 %}
+            <h3>Tuesday</h3>
+            {% elif one_day.day_name == 4 %}
+            <h3>Wednesday</h3>
+            {% elif one_day.day_name == 5 %}
+            <h3>Thursday</h3>
+            {% elif one_day.day_name == 6 %}
+            <h3>Friday</h3>
+            {% elif one_day.day_name == 7 %}
+            <h3>Satruday</h3>
+            {% endif %}
+        
+        <a href="/days/{{one_day.id}}">View Details of Day Entry.</a>
+
+        {%empty %}
+
+        <p>You have not created any new Day Entries.</p>
+    {% endfor %}
+{% endblock content %}
