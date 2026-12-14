@@ -22,7 +22,25 @@ class DayForm(forms.ModelForm):
 class TaskForm(forms.ModelForm):
     class Meta:
         model= Task
-        fields = ['title','time','description','priority','isDone','highlighted','day']
+        fields = ['title','time','description','priority','isDone','highlighted','day','created_by']
+        widgets = {
+                    "time": forms.TimeInput(
+                        attrs={
+                            "type": "time"}
+                    ),
+                }
+    def __init__(self, *args, user=None, **kwargs):
+     super().__init__(*args, **kwargs)
+     self.fields["created_by"].disabled = True
+     if user:
+      self.fields["created_by"].initial = user
+      self.instance.created_by = user
+     if user:
+            self.fields["created_by"].initial = user
+            self.instance.created_by = user
+            # Filter the 'day' dropdown to only include days created by this user
+            self.fields["day"].queryset = Day.objects.filter(created_by=user)
+    
 
 class NoteForm(forms.ModelForm):
     class Meta:

@@ -52,3 +52,13 @@ class DayDeleteView(LoginRequiredMixin,DeleteView):
     model= Day
     success_url='/days'
     pk_url_kwarg='id'
+
+class TaskCreateView(LoginRequiredMixin,CreateView):
+    model=Task
+    template_name='task_form.html'
+    form_class=TaskForm
+    success_url='/days'
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["user"] = self.request.user
+        return kwargs
