@@ -2,6 +2,7 @@ from django.shortcuts import render
 from django.contrib.auth.forms import UserCreationForm
 from django.views.generic import CreateView, ListView , DetailView, UpdateView, DeleteView
 from .models import Day , Task , Note
+from .forms import DayForm,TaskForm,NoteForm
 from django.contrib.auth.mixins import LoginRequiredMixin
 
 # Create your views here.
@@ -17,3 +18,13 @@ class DayListView(LoginRequiredMixin,ListView):
     model=Day
     template_name='day_list.html'
     context_object_name='days'
+
+class DayCreateView(LoginRequiredMixin,CreateView):
+    model=Day
+    template_name='day_form.html'
+    form_class=DayForm
+    success_url='/days'
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["user"] = self.request.user
+        return kwargs

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{%block head%}
+{%block title%}
+<title>Create/Edit Day Entry</title>
+{%endblock title%}
+{%endblock head%}
+
+{% block content %}
+{% if form.instance.id %}
+<h1>Edit Day Entry</h1>
+
+{% else %}
+
+<h1>Create A Day Entry</h1>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    {{form}}
+
+    {% if form.instance.id %}
+    <button>Save Edit</button>
+
+    {% else %}
+
+    <button>Create</button>
+    {% endif %}
+</form>
+{% endblock content %}
