@@ -18,6 +18,8 @@ class DayListView(LoginRequiredMixin,ListView):
     model=Day
     template_name='day_list.html'
     context_object_name='days'
+    def get_queryset(self):
+        return Day.objects.filter(created_by=self.request.user)
 
 class DayCreateView(LoginRequiredMixin,CreateView):
     model=Day
