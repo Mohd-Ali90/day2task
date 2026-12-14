@@ -26,7 +26,7 @@
 <h2>Satruday</h2>
 {% endif %}
 
-<a href="/days/{{day.id}}/edit">Edit Day Entry</a>
+<a href="/days/{{day.id}}/edit/">Edit Day Entry</a>
 
  <form action='/days/{{day.id}}/delete/' method='post'>
     {% csrf_token %}

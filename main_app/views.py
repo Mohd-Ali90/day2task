@@ -37,6 +37,17 @@ class DayDetailView(LoginRequiredMixin,DetailView):
     context_object_name = 'day'
     pk_url_kwarg = 'id'
 
+class DayUpdateView(LoginRequiredMixin,UpdateView):
+    model = Day
+    template_name = 'day_form.html'
+    form_class = DayForm
+    success_url = "/days/"
+    pk_url_kwarg = 'id'
+    def get_form_kwargs(self):
+            kwargs = super().get_form_kwargs()
+            kwargs["user"] = self.request.user
+            return kwargs
+
 class DayDeleteView(LoginRequiredMixin,DeleteView):
     model= Day
     success_url='/days'
