@@ -1,35 +1,61 @@
 {% extends "base.html" %}
 
-{%block head%}
-{%block title%}
-<title>Days List</title>
-{%endblock title%}
-{%endblock head%}
+{% block head %}
+    {% block title %}
+    <title>Days List</title>
+    {% endblock title %}
+{% endblock head %}
 
 {% block content %}
-    <h1>All Days</h1>
-    {% for one_day in days %}
-        <h2>Date: {{one_day.date}}</h2> 
-            {% if one_day.day_name == 1 %}
-            <h3>Sunday</h3>
-            {% elif one_day.day_name == 2 %}
-            <h3>Monday</h3>
-            {% elif one_day.day_name == 3 %}
-            <h3>Tuesday</h3>
-            {% elif one_day.day_name == 4 %}
-            <h3>Wednesday</h3>
-            {% elif one_day.day_name == 5 %}
-            <h3>Thursday</h3>
-            {% elif one_day.day_name == 6 %}
-            <h3>Friday</h3>
-            {% elif one_day.day_name == 7 %}
-            <h3>Satruday</h3>
-            {% endif %}
-        
-        <a href="/days/{{one_day.id}}">View Details of Day Entry.</a>
+    <h1>All Days (Drag cards to reorder)</h1>
 
-        {%empty %}
+    <div id="days-container">
+        {% for one_day in days %}
+            <div class="day-card" draggable="true" style="border: 1px solid #ccc; padding: 12px; margin-bottom: 12px; border-radius: 6px; cursor: grab; background: #fff;">
+                <h2>Date: {{ one_day.date }}</h2>
+                
+                {% if one_day.day_name == 1 %}<h3>Sunday</h3>
+                {% elif one_day.day_name == 2 %}<h3>Monday</h3>
+                {% elif one_day.day_name == 3 %}<h3>Tuesday</h3>
+                {% elif one_day.day_name == 4 %}<h3>Wednesday</h3>
+                {% elif one_day.day_name == 5 %}<h3>Thursday</h3>
+                {% elif one_day.day_name == 6 %}<h3>Friday</h3>
+                {% elif one_day.day_name == 7 %}<h3>Saturday</h3>
+                {% endif %}
 
-        <p>You have not created any new Day Entries.</p>
-    {% endfor %}
+                <a href="/days/{{ one_day.id }}">View Details of Day Entry</a>
+            </div>
+        {% empty %}
+            <p>You have not created any new Day Entries.</p>
+        {% endfor %}
+    </div>
+
+    <script>
+        const container = document.getElementById('days-container');
+        let draggedCard = null;
+
+        container.addEventListener('dragstart', (e) => {
+            if (e.target.classList.contains('day-card')) {
+                draggedCard = e.target;
+                e.target.style.opacity = '0.5';
+            }
+        });
+
+        container.addEventListener('dragend', (e) => {
+            if (e.target.classList.contains('day-card')) {
+                e.target.style.opacity = '1';
+                draggedCard = null;
+            }
+        });
+
+        container.addEventListener('dragover', (e) => {
+            e.preventDefault(); // Allows dropping
+            const targetCard = e.target.closest('.day-card');
+            if (targetCard && targetCard !== draggedCard) {
+                const rect = targetCard.getBoundingClientRect();
+                const next = (e.clientY - rect.top) / (rect.bottom - rect.top) > 0.5;
+                container.insertBefore(draggedCard, next ? targetCard.nextSibling : targetCard);
+            }
+        });
+    </script>
 {% endblock content %}

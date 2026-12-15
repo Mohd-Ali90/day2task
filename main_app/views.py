@@ -97,3 +97,8 @@ class TaskUpdateView(LoginRequiredMixin,UpdateView):
             return kwargs
     def get_success_url(self):
         return f"/tasks/{self.object.id}/"
+
+class TaskDeleteView(LoginRequiredMixin,DeleteView):
+    model= Task
+    success_url='/days'
+    pk_url_kwarg='id'
