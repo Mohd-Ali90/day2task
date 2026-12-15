@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{%block head%}
+{%block title%}
+<title>Create Note</title>
+{%endblock title%}
+{%endblock head%}
+
+{% block content %}
+
+<form method="post">
+    {% csrf_token %}
+    {{form}}
+
+    
+
+    <button>Create Note</button>
+    
+</form>
+{% endblock content %}
