@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.forms import UserCreationForm
 from django.views.generic import CreateView, ListView , DetailView, UpdateView, DeleteView
 from .models import Day , Task , Note
@@ -72,3 +72,15 @@ class AlldaysAllTasksListView(LoginRequiredMixin, ListView):
         return Day.objects.filter(
             created_by=self.request.user
         ).prefetch_related('tasks')
+
+class TaskDetailView(LoginRequiredMixin,DetailView):
+    model=Task
+    template_name='task_details.html'
+    context_object_name = 'task'
+    pk_url_kwarg = 'id'
+def toggle_task(request, task_id):
+    task = get_object_or_404(Task, id=task_id)
+    if request.method == "POST":
+        task.isDone = not task.isDone  
+        task.save()
+    return redirect(f'/tasks/{task.id}/')
