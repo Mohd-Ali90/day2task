@@ -51,7 +51,12 @@
 
 {% for one_note in task.notes.all %}
  <ul>
-  <li>{{one_note.body}}</li>
+  <li>{{one_note.body}}
+ <form action="/notes/{{ one_note.id }}/delete/" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">DELETE NOTE</button>
+        </form>
+    </li>
   </ul>
 {% empty %}
   <p>You have not created any notes.</p>

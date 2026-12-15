@@ -51,3 +51,4 @@ class NoteForm(forms.ModelForm):
      if user:
         self.fields["created_by"].initial = user
         self.instance.created_by = user
+        self.fields["task"].queryset = Task.objects.filter(created_by=user)
