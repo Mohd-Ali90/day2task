@@ -32,8 +32,16 @@
       {% if task.isDone %}Mark as Incomplete{% else %}Mark as Completed{% endif %}
     </button>
   </form>
-
-{% if task.highlighted %}
+<br>
+<a href="/tasks/{{task.id}}/edit/">Edit Task Details</a>
+<br>
+<br>
+ <form action='/tasks/{{task.id}}/delete/' method='post'>
+    {% csrf_token %}
+    <button>Delete this task</button>
+ </form>
+<br>
+  {% if task.highlighted %}
 <h3>Highlighted: ✔️</h3>
 {% else %}
 <h3>Highlighted: ❌</h3>
