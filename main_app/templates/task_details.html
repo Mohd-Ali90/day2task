@@ -47,5 +47,16 @@
 <h3>Highlighted: ❌</h3>
 {% endif %}
 
+<h1>Notes:-</h1>
+
+{% for one_note in task.notes.all %}
+ <ul>
+  <li>{{one_note.body}}</li>
+  </ul>
+{% empty %}
+  <p>You have not created any notes.</p>
+
+{% endfor %} 
+
 {% endblock content %}
 
