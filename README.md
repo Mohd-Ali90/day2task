@@ -95,7 +95,7 @@ http://localhost:3000
 2. As a user, I should be able to update a day entry.
 3. As a user, I should be able to delete a day entry.
 4. As a user , I should be able to create a task for a day.
-5. As a user , I should be able to list tasks for all days.
+5. As a user , I should be able to list all tasks for all days.
 6. As a user, I should be able to list tasks for a sepcefic day. 
 7. As a user , I should be able to delete a task.
 8. As a user , I should be able to update a task.
@@ -105,7 +105,7 @@ http://localhost:3000
 12. As a user , I should be able to add notes to the task.
 13. As a user , I should be able to delete notes from the task.
 14. As a user, I should be able to highlight a task. 
-15. As a user, i should be able to sort the tasks in a day based on the time.
+15. As a user, I should be able to view the notes for a specefic task.
 
 ## API Base URL
 
