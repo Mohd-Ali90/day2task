@@ -10,6 +10,8 @@
 {% block content %}
 <h1>{{task.title}}-{{task.time}}</h1>
 
+<a href="/days/{{task.day.id}}">Go back to Day Entry Details</a>
+
 <h2>{{task.description}}</h2>
 
 {% if task.priority == 1 %}
@@ -48,6 +50,8 @@
 {% endif %}
 
 <h1>Notes:-</h1>
+
+<a href="/notes/create">Create A Note</a>
 
 {% for one_note in task.notes.all %}
  <ul>

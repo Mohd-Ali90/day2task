@@ -16,5 +16,6 @@ urlpatterns = [
    path('tasks/<int:task_id>/toggle/', views.toggle_task, name='toggle_task'),
    path('tasks/<int:id>/edit/',views.TaskUpdateView.as_view()),
    path('tasks/<int:id>/delete/',views.TaskDeleteView.as_view()),
-   path('notes/create',views.NoteCreateView.as_view())
+   path('notes/create',views.NoteCreateView.as_view()),
+   path('notes/<int:id>/delete/',views.NoteDeleteView.as_view()),
 ]

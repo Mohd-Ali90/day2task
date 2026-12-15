@@ -1,9 +1,13 @@
 {% extends "base.html" %}
+{% load static %}
 
 {%block head%}
 
 {%block title%}
 <title>Day Entry Details</title>
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/day_details.css' %}">
+    {%endblock extra_css%}
 {% endblock title %}
 {%endblock head%}
 
@@ -42,8 +46,13 @@
 
  {% for one_task in day.tasks.all %}
  <ul>
-  <li>{{one_task.time}}{{ one_task.title }}</li>
+   <div class="item" {% if one_task.highlighted %}data-highlighted{% endif %}>
+  <li>{{one_task.time}}{{ one_task.title }} 
+   {% if one_task.isDone %}
+   <span> ✔️ </span>
+   {% endif %}</li>
   <a href="/tasks/{{ one_task.id }}/">See Task Details</a>
+   </div>
   </ul>
 {% empty %}
   <p>No Tasks have been created for this day.</p>
