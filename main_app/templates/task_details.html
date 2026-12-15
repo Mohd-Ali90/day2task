@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block head %}
+{% block title %}
+<title>{{task.title}} Details</title>
+
+{% endblock title %}
+{% endblock head %}
+
+{% block content %}
+<h1>{{task.title}}-{{task.time}}</h1>
+
+<h2>{{task.description}}</h2>
+
+{% if task.priority == 1 %}
+ <h2>Priority: Low</h2>
+{% elif task.priority == 2 %}
+<h2>Priority: Medium</h2>
+{% elif task.priority == 3 %}
+<h2>Priority: High</h2>
+{% endif %}
+
+{% if task.isDone %}
+<h3>You have marked this task as completed.</h3>
+{% else %}
+<h3>This task has not been completed yet.</h3>
+{% endif %}
+
+<form method="POST" action="{% url 'toggle_task' task.id %}">
+    {% csrf_token %}
+    <button type="submit">
+      {% if task.isDone %}Mark as Incomplete{% else %}Mark as Completed{% endif %}
+    </button>
+  </form>
+
+{% if task.highlighted %}
+<h3>Highlighted: ✔️</h3>
+{% else %}
+<h3>Highlighted: ❌</h3>
+{% endif %}
+
+{% endblock content %}
+
