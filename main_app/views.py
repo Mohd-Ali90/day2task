@@ -84,3 +84,16 @@ def toggle_task(request, task_id):
         task.isDone = not task.isDone  
         task.save()
     return redirect(f'/tasks/{task.id}/')
+
+class TaskUpdateView(LoginRequiredMixin,UpdateView):
+    model = Task
+    template_name = 'task_form.html'
+    form_class = TaskForm
+    success_url = ("/days/")
+    pk_url_kwarg = 'id'
+    def get_form_kwargs(self):
+            kwargs = super().get_form_kwargs()
+            kwargs["user"] = self.request.user
+            return kwargs
+    def get_success_url(self):
+        return f"/tasks/{self.object.id}/"
