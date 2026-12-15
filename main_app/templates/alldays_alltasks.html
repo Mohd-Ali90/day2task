@@ -13,7 +13,10 @@
 {% for day in days %}
     <div class="day-card">
         <h2>{{ day.get_day_name_display }} - {{ day.date }}</h2>
-        <p>Progress: {{ day.progress_percentage }}%</p>
+        <progress value="{{ day.progress_percentage }}" max="100">
+    {{ day.progress_percentage }}%
+</progress>
+<span>{{ day.progress_percentage }}%</span>
 
         <ul>
             {% for task in day.tasks.all %}

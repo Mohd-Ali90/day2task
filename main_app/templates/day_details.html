@@ -59,7 +59,12 @@
 
 {% endfor %} 
 
+<p>Total Day Progress</p>
+<progress value="{{ day.progress_percentage }}" max="100">
+    {{ day.progress_percentage }}%
+</progress>
+<span>{{ day.progress_percentage }}%</span>
 
-<p>Progress: {{ day.progress_percentage }}%</p>
+
 
 {% endblock content %}
