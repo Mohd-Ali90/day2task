@@ -4,6 +4,7 @@ from django.views.generic import CreateView, ListView , DetailView, UpdateView, 
 from .models import Day , Task , Note
 from .forms import DayForm,TaskForm,NoteForm
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.http import HttpResponseRedirect
 
 # Create your views here.
 class SignUpView(CreateView):
@@ -89,6 +90,7 @@ def toggle_task(request, task_id):
         task.save()
     return redirect(f'/tasks/{task.id}/')
 
+
 class TaskUpdateView(LoginRequiredMixin,UpdateView):
     model = Task
     template_name = 'task_form.html'
@@ -119,3 +121,10 @@ class NoteCreateView(LoginRequiredMixin,CreateView):
         return kwargs
     def get_success_url(self):
         return f'/tasks/{self.object.task.id}/'
+
+class NoteDeleteView(LoginRequiredMixin,DeleteView):
+    model= Note
+    pk_url_kwarg='id'
+    def get_success_url(self):
+            return f'/tasks/{self.object.task.id}'
+
