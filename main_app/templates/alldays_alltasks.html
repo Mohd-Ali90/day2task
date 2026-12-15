@@ -1,3 +1,15 @@
+{% extends "base.html" %}
+
+{% block head %}
+{% block title %}
+<title>All Days - All Tasks</title>
+{% endblock title %}
+
+{% endblock head %}
+
+
+{% block content %}
+<h1>All Tasks for All Day Entries</h1>
 {% for day in days %}
     <div class="day-card">
         <h2>{{ day.get_day_name_display }} - {{ day.date }}</h2>
@@ -18,3 +30,5 @@
 {% empty %}
     <p>No days created yet.</p>
 {% endfor %}
+
+{% endblock content %}
