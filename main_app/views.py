@@ -102,3 +102,15 @@ class TaskDeleteView(LoginRequiredMixin,DeleteView):
     model= Task
     success_url='/days'
     pk_url_kwarg='id'
+
+class NoteCreateView(LoginRequiredMixin,CreateView):
+    model=Note
+    template_name='note_form.html'
+    form_class=NoteForm
+    # success_url='/days'
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["user"] = self.request.user
+        return kwargs
+    def get_success_url(self):
+        return f'/tasks/{self.object.task.id}/'

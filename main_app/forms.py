@@ -44,4 +44,10 @@ class TaskForm(forms.ModelForm):
 class NoteForm(forms.ModelForm):
     class Meta:
         model = Note
-        fields = ["body", "task"]
+        fields = ["body", "task",'created_by']
+    def __init__(self, *args, user=None, **kwargs):
+     super().__init__(*args, **kwargs)
+     self.fields["created_by"].disabled = True
+     if user:
+        self.fields["created_by"].initial = user
+        self.instance.created_by = user
