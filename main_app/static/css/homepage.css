@@ -11,6 +11,21 @@ h1{
       text-align:center;
 }
 
+h2{
+    margin-left: 420px;
+    font-size:50px;
+}
+
+p{
+    margin-left:420px;
+    font-size:25px;
+}
+
+ul{
+    margin-left: 420px;
+    font-size: 25px;
+}
+
 
 
 #bg-video {
