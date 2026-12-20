@@ -146,4 +146,5 @@ https://mr-tech-desk-backend.onrender.com/
 ## Credits
 1. https://pixabay.com/videos/calendar-planner-appointment-9085/ planner background video by Padrinan
 2. https://pixabay.com/photos/clouds-nature-sky-cumulus-weather-4215608/ cloud image by klickblick
-3. https://pixabay.com/photos/arm-hand-write-planner-planning-1284248/ notebook planner imagbe by Pexels
+3. https://pixabay.com/photos/arm-hand-write-planner-planning-1284248/ notebook planner image by Pexels
+4. https://pixabay.com/photos/todo-lists-tasks-tasks-list-list-5238324/ todo list with laptop image by viarami 

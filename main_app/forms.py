@@ -39,6 +39,18 @@ class TaskForm(forms.ModelForm):
                         attrs={
                             "type": "time"}
                     ),
+                    "priority": forms.Select(
+                        attrs={
+                        "class": "form-control"}
+                    ),
+                    "day": forms.Select(
+                        attrs={
+                        "class": "form-control"}
+                    ),
+                    "created_by": forms.Select(
+                        attrs={
+                        "class": "form-control"}
+                    )
                 }
     def __init__(self, *args, user=None, **kwargs):
      super().__init__(*args, **kwargs)
