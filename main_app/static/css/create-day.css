@@ -1,0 +1,16 @@
+.content{
+    color:black;
+ font-family: "Smooch Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  background-color: transparent;
+  font-size: x-large;
+}
+
+body {
+  background-image: url("./clouds.jpg");
+  background-size: cover;       /* Scales the image to fill the container */
+  background-position: center;  /* Keeps the center of the image visible */
+  background-repeat: no-repeat; /* Prevents the image from tiling */
+  height: 100vh;                /* Gives the element height so the image shows */
+}

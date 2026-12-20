@@ -145,4 +145,4 @@ https://mr-tech-desk-backend.onrender.com/
 
 ## Credits
 1. https://pixabay.com/videos/calendar-planner-appointment-9085/ planner background video by Padrinan
-
+2. https://pixabay.com/photos/clouds-nature-sky-cumulus-weather-4215608/ cloud image by klickblick

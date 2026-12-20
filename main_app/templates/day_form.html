@@ -1,14 +1,18 @@
 {% extends "base.html" %}
-{% load static %}
 {% load crispy_forms_tags %}
+{% load static %}
 
 {%block head%}
 {%block title%}
 <title>Create/Edit Day Entry</title>
 {%endblock title%}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/create-day.css' %}">    
+    {%endblock extra_css%}
 {%endblock head%}
 
 {% block content %}
+<div class='content'>
 <div class="container mt-4">
 {% if form.instance.id %}
 <h1 class='mb-4'>Edit Day Entry</h1>
@@ -18,7 +22,7 @@
 <h1 class='mb-4'>Create A Day Entry</h1>
 {% endif %}
 
-<form method="post">
+<form id='form'method="post">
     {% csrf_token %}
     {{form|crispy}}
 
@@ -30,5 +34,6 @@
     <button class="btn btn-primary mt-3">Create</button>
     {% endif %}
 </form>
+</div>
 </div>
 {% endblock content %}
