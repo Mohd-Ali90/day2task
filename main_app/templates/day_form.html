@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
 
 {%block head%}
 {%block title%}
@@ -7,24 +9,26 @@
 {%endblock head%}
 
 {% block content %}
+<div class="container mt-4">
 {% if form.instance.id %}
-<h1>Edit Day Entry</h1>
+<h1 class='mb-4'>Edit Day Entry</h1>
 
 {% else %}
 
-<h1>Create A Day Entry</h1>
+<h1 class='mb-4'>Create A Day Entry</h1>
 {% endif %}
 
 <form method="post">
     {% csrf_token %}
-    {{form}}
+    {{form|crispy}}
 
     {% if form.instance.id %}
-    <button>Save Edit</button>
+    <button class="btn btn-primary mt-3">Save Edit</button>
 
     {% else %}
 
-    <button>Create</button>
+    <button class="btn btn-primary mt-3">Create</button>
     {% endif %}
 </form>
+</div>
 {% endblock content %}

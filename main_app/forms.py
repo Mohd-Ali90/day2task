@@ -1,7 +1,6 @@
 from .models import Day, Task , Note
 from django import forms
 
-
 class DayForm(forms.ModelForm):
     class Meta:
         model = Day
@@ -9,8 +8,16 @@ class DayForm(forms.ModelForm):
         widgets = {
             "date": forms.DateInput(
                 attrs={
-                    "type": "date"}
+                    "type": "date"},
             ),
+        "day_name": forms.Select(
+                attrs={
+                    "class": "form-control"},
+            ) ,
+        "created_by": forms.Select(
+                attrs={
+                    "class": "form-control"},
+            )            
         }
     def __init__(self, *args, user=None, **kwargs):
      super().__init__(*args, **kwargs)
@@ -18,6 +25,10 @@ class DayForm(forms.ModelForm):
      if user:
         self.fields["created_by"].initial = user
         self.instance.created_by = user
+    
+
+    
+    
 
 class TaskForm(forms.ModelForm):
     class Meta:
@@ -52,3 +63,5 @@ class NoteForm(forms.ModelForm):
         self.fields["created_by"].initial = user
         self.instance.created_by = user
         self.fields["task"].queryset = Task.objects.filter(created_by=user)
+
+
