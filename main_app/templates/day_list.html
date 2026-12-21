@@ -1,12 +1,18 @@
 {% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
 
 {% block head %}
     {% block title %}
     <title>Days List</title>
     {% endblock title %}
+    {% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/daylist.css' %}">    
+    {%endblock extra_css%}
 {% endblock head %}
 
 {% block content %}
+<div class='content'>
     <h1>All Days (Drag cards to reorder)</h1>
 
     <div id="days-container">
@@ -58,4 +64,5 @@
             }
         });
     </script>
+    </div>
 {% endblock content %}

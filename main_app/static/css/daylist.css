@@ -1,0 +1,17 @@
+.content{
+    color: black;
+ font-family: "Smooch Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-size:large;
+  margin-left:250px;
+}
+
+body{
+    background-color: #FDFBD4;
+}
+
+.day-card{
+    border-radius: 10px;
+    width: 80%;
+}
