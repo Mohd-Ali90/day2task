@@ -2,50 +2,47 @@
 
 ## Overview
 
+This repository contains the Python, Django and Postgres backend for **Day 2 Task**.
+
 Day 2 Task is used to create a day entry and then keep track of your tasks within that day entry.
 
-## Related Links
-
-- **Backend API:** 
 
 ## Technologies Used
-
-- 
+1. Crispy Forms Bootstrap 5
+2. Django
+3. Python
+4. PostGres
 
 
 ## Features
+1. User Registration
+2. Login and Logout
+3. Admin Dashboard
+4. Authentication middleware
+5. CRUD API endpoints
 
-- 
-
-
-## Project Structure
-
-```text
-```
 
 
 ## Getting Started
-
-### Prerequisites
-
 Install:
 
-- node.js
-- MongoDB locally or a MongoDB Atlas account
+- python
+- postgres
+- crispy forms bootstrap 5
 
 ## Installation
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Mohd-Ali90/mr-tech-desk-backend
-cd mr-tech-desk-backend
+git clone BACKEND_REPOSITORY_URL
+cd BACKEND_REPOSITORY_NAME
 ```
 
 ### 2. Install dependencies
 
 ```bash
-npm install
+pip install -r requirements.txt
 ```
 
 ### 3. Create the environment file
@@ -53,38 +50,16 @@ npm install
 Create `.env` in the root directory:
 
 ```env
-PORT=3000
-MONGODB_URI=your-connection-string
-CLIENT_URL=http://localhost:5173
-JWT_SECRET=unique-password-no-one-would-guess
+DB_NAME=your-database-name
+DB_PASSWORD=your-database-password
 ```
 
 
 ### 4. Start the development server
 
 ```bash
-npm run dev
+python manage.py runserver
 ```
-
-The API should be available at:
-
-```text
-http://localhost:3000
-```
-
-## Database Models
-
-### User
-
-| Field         | Type   | Rules                             |
-|---------------|--------|-----------------------------------|
-| "username"    | String | required , unique,trimmed         |
-| "password"    | String | required                          |
-| "email"       | String | required, unique, lowcase,trimmed |
-| "phoneNumber" | Number | default:0                         |
-| "role"        | String | admin or tech or customer         |
-
-
 
 ## Entity Relationships
 
@@ -107,41 +82,74 @@ http://localhost:3000
 14. As a user, I should be able to highlight a task. 
 15. As a user, I should be able to view the notes for a specefic task.
 
-## API Base URL
+## Routes
 
-Local development:
+| Route                         | Description                      |
+|-------------------------------|----------------------------------|
+| ''                            | Homepage                         |
+| 'auth/signup/'                | Sign up page                     |
+| 'auth/login/'                 | Login Page                       |
+| 'days/'                       | Days list page                   |
+| 'days/create'                 | Create a Day Entry page          |
+| 'days/<int:id>'               | View details of Day Entry        |
+| 'days/<int:id>/delete/'       | Delete a day entry               |
+| 'days/<int:id>/edit/'         | Edit a Day Entry                 |
+| 'tasks/create'                | Create a Task page               |
+| 'alldaysalltasks/'            | Show all days and all tasks page |
+| 'tasks/<int:id>/'             | Show Task details page           |
+| 'tasks/<int:task_id>/toggle/' | Toggle isDone for a Task         |
+| 'tasks/<int:id>/edit/'        | Edit a Task                      |
+| 'tasks/<int:id>/delete/'      | Delete a Task                    |
+| 'notes/create'                | Create a Note                    |
+| 'notes/<int:id>/delete/'      | Delete a Note                    |
 
-```text
-http://localhost:3000
-```
+## Database Models
 
-Production:
+### User
 
-```text
-https://mr-tech-desk-backend.onrender.com/
-```
+| Field       | Type   | Rules                       |
+| ----------- | ------ | --------------------------- |
+| `username`  | String | Required, unique, trimmed   |
+| `password`  | String | Required, hashed            |
+| `role`      | String | `user` or `admin`           |
+| `created_at`| Date   | Generated automatically     |
+| `updated_at`| Date   | Generated automatically     |
 
-## Endpoints
+### Day
 
-### Tickets
+| Field        | Type         | Rules                           |
+|--------------|--------------|---------------------------------|
+| 'date'       | DateField    |                                 |
+| 'day_name'   | IntegerField | 1-Sunday...7-Saturday           |
+| 'created_by" | Foriegn Key  | (get_user_model,'days_created') |
 
-| Method | Endpoint                           | Access     | Description           |
-|--------|------------------------------------|------------|-----------------------|
-| POST   | /tickets                           | Authorized | Create a ticket       |
-| GET    | /                                  | Technician | List all tickets      |
-| GET    | tickets/:ticketId                  | Authorized | Show ticket details   |
-| PUT    | tickets/:ticketId                  | Technician | Update ticket         |
-| DELETE | tickets/:ticketId                  | Authorized | Delete ticket         |
-| POST   | tickets/:ticketId/replies          | Authorized | Create a reply        |
-| DELETE | tickets/:ticketID/replies/:replyId | Authorized | Delete a reply        |
-| GET    | tickets/my-tickets                 | Authorized | List personal tickets |
+### Task
 
+| Field         | Type         | Rules                            |
+|---------------|--------------|----------------------------------|
+| 'title'       | Charfield    | maxLength:80,null:False          |
+| 'time'        | TimeField    |                                  |
+| 'description' | Charfield    | maxLength:250,null:false         |
+| 'priority'    | IntegerField | 1-Low 2-Medium 3-High            |
+| 'isDone'      | BooleanField |                                  |
+| 'highlighted' | BooleanField |                                  |
+| 'created_by'  | Foriegn Key  | (get_user_model),'tasks_created' |
+| 'day'         | Foriegn Key  | (Day_related_name='tasks')       |
 
+## Note
+
+| Field        | Type        | Rules                            |
+|--------------|-------------|----------------------------------|
+| 'body'       | CharField   | maxLength:200,null:False         |
+| 'task'       | Foriegn Key | (Task,related_name='notes')      |
+| 'created_by' | Foriegn Key | (get_user_model),'notes_created' |
 
 
 ## Future Enhancements
-1. 
-
+1. Task-Sharing
+2. Better Styling
+3. More clarification on dates / times (Start time/date , End time/date) 
+4. Reminders
 
 ## Credits
 1. https://pixabay.com/videos/calendar-planner-appointment-9085/ planner background video by Padrinan
