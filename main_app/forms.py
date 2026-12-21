@@ -34,7 +34,7 @@ class TaskForm(forms.ModelForm):
     class Meta:
         model= Task
         fields = ['title','time','description','priority','isDone','highlighted','day','created_by']
-        widgets = {
+        widgets = { "description": forms.Textarea(),
                     "time": forms.TimeInput(
                         attrs={
                             "type": "time"}
@@ -68,7 +68,7 @@ class NoteForm(forms.ModelForm):
     class Meta:
         model = Note
         fields = ["body", "task",'created_by']
-        widgets = {
+        widgets = {          "body": forms.Textarea(),
                             "task": forms.Select(
                                 attrs={
                                     "class": "form-control"}
