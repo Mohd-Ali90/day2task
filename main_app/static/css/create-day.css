@@ -5,6 +5,11 @@
   font-style: normal;
   background-color: transparent;
   font-size: x-large;
+  margin-left: 500px;
+  margin-right: 500px;
+  margin-top: 50px;
+  border-radius: 10px;
+  background-color: aliceblue;
 }
 
 body {
@@ -14,3 +19,8 @@ body {
   background-repeat: no-repeat;
   height: 100vh;                
 }
+
+.form-control{
+  width:40%;
+}
+
