@@ -1,20 +1,30 @@
 {% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
 
 {%block head%}
 {%block title%}
 <title>Create Note</title>
 {%endblock title%}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/create-note.css' %}">    
+    {%endblock extra_css%}
 {%endblock head%}
 
 {% block content %}
-
+<div class='content'>
+<div class='container mt-4'>
+    <h1 class='mb4'>Create a Note </h1>
 <form method="post">
     {% csrf_token %}
-    {{form}}
+    {{form|crispy}}
 
     
 
-    <button>Create Note</button>
+    <button class="btn btn-primary mt-3">Create Note</button>
     
 </form>
+</div>
+</div>
 {% endblock content %}

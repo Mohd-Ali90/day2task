@@ -68,6 +68,16 @@ class NoteForm(forms.ModelForm):
     class Meta:
         model = Note
         fields = ["body", "task",'created_by']
+        widgets = {
+                            "task": forms.Select(
+                                attrs={
+                                    "class": "form-control"}
+                            ),
+                             "created_by": forms.Select(
+                            attrs={
+                            "class": "form-control"}
+                                )
+                            }
     def __init__(self, *args, user=None, **kwargs):
      super().__init__(*args, **kwargs)
      self.fields["created_by"].disabled = True

@@ -1,0 +1,13 @@
+body{
+    background-color: #FDFBD4;
+}
+
+.content{
+    color: black;
+ font-family: "Smooch Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  background-color: transparent;
+  font-size: x-large;
+  margin-right: 100px;
+}
