@@ -1,16 +1,27 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
 {% block head %}
 {% block title %}
 <title>Sign In</title>
 {% endblock title %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/signup.css' %}">    
+    {%endblock extra_css%}
 {% endblock head %}
 
 
 {% block content %}
+<div class='content'>
+<div class="container mt-4">
   <h1>Sign Up</h1>
   <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
-    <button>Sign Up</button>
+    <button class="btn btn-primary mt-3">Sign Up</button>
  
   </form>
+</div>
+</div>
 {% endblock content %}
