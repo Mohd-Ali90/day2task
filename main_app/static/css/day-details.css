@@ -1,0 +1,51 @@
+progress {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: none;
+  width: 30%;
+  height: 16px;
+  border-radius: 10px;
+  background-color: #e0e0e0; 
+  overflow: hidden;
+}
+
+
+
+.content{
+    color: black;
+ font-family: "Smooch Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-size: x-large;
+  margin-left: 50px;
+  
+}
+
+#day-progress{
+    font-size: 35px;
+}
+
+#list-item{
+    font-size:35px;
+}
+
+.item {
+  background-color: transparent;
+  border: 1px solid #ccc;
+  font-size: large;
+  width:40%;
+}
+
+
+.item[data-highlighted] {
+  background-color: #fef08a;
+  border-color: #eab308;
+  font-weight: bold;
+  font-size: large;
+}
+
+body{
+    background-color: whitesmoke;
+}
+

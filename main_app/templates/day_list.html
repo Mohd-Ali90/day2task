@@ -29,7 +29,7 @@
                 {% elif one_day.day_name == 7 %}<h3>Saturday</h3>
                 {% endif %}
 
-                <a href="/days/{{ one_day.id }}">View Details of Day Entry</a>
+                <a class="btn btn-primary mt-3" href="/days/{{ one_day.id }}">View Details of Day Entry</a>
             </div>
         {% empty %}
             <p>You have not created any new Day Entries.</p>

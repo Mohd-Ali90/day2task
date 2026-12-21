@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load crispy_forms_tags %}
 {% load static %}
 
 {%block head%}
@@ -6,13 +7,14 @@
 {%block title%}
 <title>Day Entry Details</title>
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/day_details.css' %}">
+    <link rel="stylesheet" href="{% static 'css/day-details.css' %}">
     {%endblock extra_css%}
 {% endblock title %}
 {%endblock head%}
 
 {% block content %}
-<h1>{{day.date}} Details</h1>
+<div class='content'>
+<h1 class='mb-4'>{{day.date}} Details</h1>
 
 {% if day.day_name == 1 %}
  <h2>Sunday</h2>
@@ -32,26 +34,26 @@
 
 
 
-<a href="/days/{{day.id}}/edit/">Edit this Day's Name/Date</a>
+<a class="btn btn-primary mt-3" href="/days/{{day.id}}/edit/">Edit this Day's Name/Date</a>
 <br>
 <br>
  <form action='/days/{{day.id}}/delete/' method='post'>
     {% csrf_token %}
-    <button>Delete this day</button>
+    <button class="btn btn-primary mt-3">Delete this day</button>
  </form>
 <br>
  <form action='/tasks/create' method='get'>
     {% csrf_token %}
-    <button>Create a Task</button>
+    <button class="btn btn-primary mt-3">Create a Task</button>
 
  {% for one_task in day.tasks.all %}
  <ul>
    <div class="item" {% if one_task.highlighted %}data-highlighted{% endif %}>
-  <li>{{one_task.time}}{{ one_task.title }} 
+  <li id='list-item'>{{one_task.time}}{{ one_task.title }} 
    {% if one_task.isDone %}
    <span> ✔️ </span>
    {% endif %}</li>
-  <a href="/tasks/{{ one_task.id }}/">See Task Details</a>
+  <a class="btn btn-primary mt-3" href="/tasks/{{ one_task.id }}/">See Task Details</a>
    </div>
   </ul>
 {% empty %}
@@ -59,12 +61,12 @@
 
 {% endfor %} 
 
-<p>Total Day Progress</p>
+<p id='day-progress'>Total Day Progress</p>
 <progress value="{{ day.progress_percentage }}" max="100">
     {{ day.progress_percentage }}%
 </progress>
 <span>{{ day.progress_percentage }}%</span>
 
 
-
+</div>
 {% endblock content %}
