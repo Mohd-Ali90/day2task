@@ -6,6 +6,11 @@ This repository contains the Python, Django and Postgres backend for **Day 2 Tas
 
 Day 2 Task is used to create a day entry and then keep track of your tasks within that day entry.
 
+## Screenshots
+
+![Screenshot-1](image-3.png)
+
+![Screenshot-2](image-4.png)
 
 ## Technologies Used
 1. Crispy Forms Bootstrap 5

@@ -1,0 +1,21 @@
+.content{
+    color: black;
+ font-family: "Smooch Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-size: x-large;
+  margin-left:170px;
+  display:grid;
+}
+
+progress {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: none;
+  width: 30%;
+  height: 16px;
+  border-radius: 10px;
+  background-color: #e0e0e0; 
+  overflow: hidden;
+}
