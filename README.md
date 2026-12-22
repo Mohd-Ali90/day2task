@@ -41,8 +41,8 @@ Install:
 ### 1. Clone the repository
 
 ```bash
-git clone BACKEND_REPOSITORY_URL
-cd BACKEND_REPOSITORY_NAME
+git clone https://github.com/Mohd-Ali90/day2task
+cd day2task
 ```
 
 ### 2. Install dependencies
