@@ -49,7 +49,7 @@
  {% for one_task in day.tasks.all %}
  <ul>
    <div class="item" {% if one_task.highlighted %}data-highlighted{% endif %}>
-  <li id='list-item'>{{one_task.time}}{{ one_task.title }} 
+  <li id='list-item'>{{one_task.time}} {{ one_task.title }} 
    {% if one_task.isDone %}
    <span> ✔️ </span>
    {% endif %}</li>

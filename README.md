@@ -12,6 +12,7 @@ Day 2 Task is used to create a day entry and then keep track of your tasks withi
 2. Django
 3. Python
 4. PostGres
+5. Bootstrap 3
 
 
 ## Features

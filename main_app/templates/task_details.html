@@ -1,16 +1,22 @@
 {% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
 
 {% block head %}
 {% block title %}
 <title>{{task.title}} Details</title>
 
 {% endblock title %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/task-details.css' %}">
+    {%endblock extra_css%}
 {% endblock head %}
 
 {% block content %}
-<h1>{{task.title}}-{{task.time}}</h1>
+<div class='content'>
+<h1>{{task.title}} - {{task.time}}</h1>
 
-<a href="/days/{{task.day.id}}">Go back to Day Entry Details</a>
+<a class="btn btn-primary mt-3" href="/days/{{task.day.id}}">Go back to Day Entry Details</a>
 
 <h2>{{task.description}}</h2>
 
@@ -35,7 +41,7 @@
     </button>
   </form>
 <br>
-<a href="/tasks/{{task.id}}/edit/">Edit Task Details</a>
+<a class="btn btn-primary mt-3" href="/tasks/{{task.id}}/edit/">Edit Task Details</a>
 <br>
 <br>
  <form action='/tasks/{{task.id}}/delete/' method='post'>
@@ -51,7 +57,7 @@
 
 <h1>Notes:-</h1>
 
-<a href="/notes/create">Create A Note</a>
+<a class="btn btn-primary mt-3" href="/notes/create">Create A Note</a>
 
 {% for one_note in task.notes.all %}
  <ul>
@@ -66,6 +72,6 @@
   <p>You have not created any notes.</p>
 
 {% endfor %} 
-
+</div>
 {% endblock content %}
 
